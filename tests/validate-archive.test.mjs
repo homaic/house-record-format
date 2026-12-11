@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { validateArchiveDir } from '../scripts/validate-archive.mjs';
 
-const SAMPLE = resolve('/mnt/bulk/homaic-selfhost/house-record-format/examples/671-lincoln');
+const SAMPLE = fileURLToPath(new URL('../examples/671-lincoln', import.meta.url));
 
 function copySample() {
   const dir = mkdtempSync(join(tmpdir(), 'homaic-fmt-test-'));

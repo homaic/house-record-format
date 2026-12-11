@@ -4,10 +4,11 @@
 
 import { createHash } from 'node:crypto';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { EXPECTED_THINGS_HEADER } from './validate-archive.mjs';
 
-const OUT = resolve('/mnt/bulk/homaic-selfhost/house-record-format/examples/671-lincoln');
+const OUT = fileURLToPath(new URL('../examples/671-lincoln', import.meta.url));
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'tables'), { recursive: true });
 mkdirSync(join(OUT, 'files', '671 Lincoln', 'Carrier Infinity Furnace'), { recursive: true });
