@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homaic.io/schemas/house-record/manifest-v1.schema.json",
+  "title": "Homaic Archive Manifest v1",
+  "description": "Manifest schema for a Homaic House Record ZIP archive (homaic-archive v1, schema_version 2.0).",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "format",
+    "archive_version",
+    "schema_version",
+    "generated_at",
+    "user_id",
+    "options",
+    "counts",
+    "withheld",
+    "redacted",
+    "errors",
+    "file_errors",
+    "papers",
+    "readme",
+    "index",
+    "things",
+    "tables",
+    "files",
+    "homaic_brings_back",
+    "brings_back_note",
+    "excluded_by_design"
+  ],
+  "properties": {
+    "format": {
+      "const": "homaic-archive"
+    },
+    "archive_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "user_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "object",
+      "required": ["include_demo_data", "include_condition_records"],
+      "properties": {
+        "include_demo_data": { "type": "boolean" },
+        "include_condition_records": { "type": "boolean" }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "withheld": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "redacted": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "file_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bucket", "storage_path", "row_id", "error"],
+        "properties": {
+          "bucket": { "enum": ["attachments", "files"] },
+          "storage_path": { "type": "string" },
+          "row_id": { "type": "string" },
+          "error": { "type": "string" }
+        }
+      }
+    },
+    "papers": {
+      "enum": ["inside", "named"]
+    },
+    "readme": {
+      "$ref": "#/$defs/entryDigest"
+    },
+    "index": {
+      "$ref": "#/$defs/entryDigest"
+    },
+    "things": {
+      "type": "object",
+      "required": ["path", "rows", "sha256"],
+      "properties": {
+        "path": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^(|[a-f0-9]{64})$" }
+      }
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "rows", "sha256"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^tables/[a-z0-9_]+\\.json$" },
+          "rows": { "type": "integer", "minimum": 1 },
+          "sha256": { "$ref": "#/$defs/sha256" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "bucket", "storage_path", "table", "row_id", "name", "mime", "bytes", "sha256"],
+        "properties": {
+          "path": { "type": ["string", "null"] },
+          "bucket": { "enum": ["attachments", "files"] },
+          "storage_path": { "type": "string", "minLength": 1 },
+          "table": { "enum": ["attachments", "pending_imports", "house_requests"] },
+          "row_id": { "type": "string", "minLength": 1 },
+          "name": { "type": ["string", "null"] },
+          "mime": { "type": ["string", "null"] },
+          "bytes": { "type": ["integer", "null"], "minimum": 0 },
+          "sha256": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/sha256" }
+            ]
+          }
+        }
+      }
+    },
+    "partial": {
+      "type": "object",
+      "required": ["files_through", "files_written", "files_total", "continue_after", "words"],
+      "properties": {
+        "files_through": { "type": "integer", "minimum": 0 },
+        "files_written": { "type": "integer", "minimum": 0 },
+        "files_total": { "type": "integer", "minimum": 0 },
+        "continue_after": { "type": "string", "minLength": 1 },
+        "words": { "type": "string", "minLength": 1 }
+      }
+    },
+    "continues_after": {
+      "type": "string",
+      "minLength": 1
+    },
+    "homaic_brings_back": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "brings_back_note": {
+      "type": "string"
+    },
+    "excluded_by_design": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "label", "reason"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "entryDigest": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

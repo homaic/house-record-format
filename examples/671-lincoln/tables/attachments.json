@@ -1,0 +1,12 @@
+[
+ {
+  "id": "77777777-7777-4777-8777-777777777001",
+  "entity_type": "asset",
+  "entity_id": "44444444-4444-4444-8444-444444444001",
+  "storage_path": "99999999-9999-4999-8999-999999999671/44444444-4444-4444-8444-444444444001/furnace-service-receipt.txt",
+  "original_filename": "furnace-service-receipt.txt",
+  "mime_type": "text/plain",
+  "size_bytes": 210,
+  "deleted_at": null
+ }
+]

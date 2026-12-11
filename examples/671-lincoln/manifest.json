@@ -1,0 +1,126 @@
+{
+  "format": "homaic-archive",
+  "archive_version": 1,
+  "schema_version": "2.0",
+  "generated_at": "2026-12-10T21:00:00.000Z",
+  "user_id": "99999999-9999-4999-8999-999999999671",
+  "options": {
+    "include_demo_data": false,
+    "include_condition_records": false
+  },
+  "counts": {
+    "properties": 1,
+    "rooms": 2,
+    "circuits": 1,
+    "assets": 2,
+    "facts": 1,
+    "people": 1,
+    "service_events": 1,
+    "attachments": 1,
+    "relationships": 1,
+    "share_links": 1
+  },
+  "withheld": {},
+  "redacted": {
+    "share_links": [
+      "token"
+    ]
+  },
+  "errors": {},
+  "file_errors": [],
+  "papers": "inside",
+  "readme": {
+    "path": "README.txt",
+    "sha256": "e778cd2e66b2eb37677eb716ed4f34c7ab371ac6bae0b9356d2495d1e974cbd3"
+  },
+  "index": {
+    "path": "index.html",
+    "sha256": "46f47b81fd2edf21e64d8799b75d45c9c1e77a69248345082c06b2052accda71"
+  },
+  "things": {
+    "path": "things.csv",
+    "rows": 2,
+    "sha256": "600cfa153e7e6da26f67cc1b6a4d3ecb6648873cbba6b6ba39ae87a6c10aad95"
+  },
+  "tables": {
+    "properties": {
+      "path": "tables/properties.json",
+      "rows": 1,
+      "sha256": "ee9416287dd295d63fd554f7ee78b212e4075463ebef692d43187081ef5e916e"
+    },
+    "rooms": {
+      "path": "tables/rooms.json",
+      "rows": 2,
+      "sha256": "1cb440821f36b6d7618d6a49facc455979ea6c83bd060e02445349bec781485a"
+    },
+    "circuits": {
+      "path": "tables/circuits.json",
+      "rows": 1,
+      "sha256": "6940c71a66521edb18140f9027f7041a58ae4a3446a42d62083e127c54673b74"
+    },
+    "assets": {
+      "path": "tables/assets.json",
+      "rows": 2,
+      "sha256": "a4f3142294dd1e9c47ceacaa1cc996e77c58b4007e7ce023affe754c500689c7"
+    },
+    "facts": {
+      "path": "tables/facts.json",
+      "rows": 1,
+      "sha256": "b180f8b454b3d7d7390814bcb4a147c0db7694096a2fac3bf5f91efe79a30274"
+    },
+    "people": {
+      "path": "tables/people.json",
+      "rows": 1,
+      "sha256": "3a40cfee8ebee618018737f61ae11042078e89786e4ad860ea08e31f3036b543"
+    },
+    "service_events": {
+      "path": "tables/service_events.json",
+      "rows": 1,
+      "sha256": "ad443b9f58bab38d072d074a4aeca2abe41fe59d2f9df9f357dd612fc17fa5c6"
+    },
+    "attachments": {
+      "path": "tables/attachments.json",
+      "rows": 1,
+      "sha256": "e0108e023f884b0486e0125a6d3283cda3632ac93b9fdec514f4058ec14bfa03"
+    },
+    "relationships": {
+      "path": "tables/relationships.json",
+      "rows": 1,
+      "sha256": "4677904b115cf747d4a4c537b6e85b2c8dc65f34ad357ae14a23070ff10e0b41"
+    },
+    "share_links": {
+      "path": "tables/share_links.json",
+      "rows": 1,
+      "sha256": "7ee1c248cd985fe4f06c81583fd844d4e927e4526d3ba2b6425ac4fd4ae49286"
+    }
+  },
+  "files": [
+    {
+      "path": "files/671 Lincoln/Carrier Infinity Furnace/furnace-service-receipt.txt",
+      "bucket": "attachments",
+      "storage_path": "99999999-9999-4999-8999-999999999671/44444444-4444-4444-8444-444444444001/furnace-service-receipt.txt",
+      "table": "attachments",
+      "row_id": "77777777-7777-4777-8777-777777777001",
+      "name": "furnace-service-receipt.txt",
+      "mime": "text/plain",
+      "bytes": 210,
+      "sha256": "d6af405265749adee72df8eef2e12ea6acf509dd0893784662ca5d575623c07e"
+    }
+  ],
+  "homaic_brings_back": [
+    "assets"
+  ],
+  "brings_back_note": "Homaic brings your things back in from this archive. Everything else stays whole in the file.",
+  "excluded_by_design": [
+    {
+      "name": "user_model_keys",
+      "label": "Your AI key",
+      "reason": "your API key; keys never go in an export."
+    },
+    {
+      "name": "oauth_clients / oauth_grants",
+      "label": "Connected-tool sign-ins",
+      "reason": "sign-in credentials for connected tools; never exported."
+    }
+  ]
+}

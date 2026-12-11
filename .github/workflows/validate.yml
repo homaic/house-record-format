@@ -1,0 +1,32 @@
+name: Validate House Record Format
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate reference 671 Lincoln archive
+        run: node scripts/validate-archive.mjs examples/671-lincoln
+      - name: Run validator test suite
+        run: node --test tests/validate-archive.test.mjs
+      - name: Verify JSON Schemas parse cleanly
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            JSON.parse(fs.readFileSync('schemas/manifest-v1.schema.json', 'utf8'));
+            JSON.parse(fs.readFileSync('schemas/core-tables-v1.schema.json', 'utf8'));
+            console.log('Schemas valid JSON');
+          "
