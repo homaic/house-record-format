@@ -194,7 +194,9 @@ export function validateArchiveDir(dirPath) {
   if (manifest.things?.path) {
     const thingsFull = checkEntry('things', manifest.things.path, manifest.things.sha256);
     if (thingsFull) {
-      const csv = readFileSync(thingsFull, 'utf8');
+      // Homaic starts things.csv with a byte order mark so Excel reads it as UTF-8;
+      // Node keeps that mark when decoding, which would make it part of the first column name.
+      const csv = readFileSync(thingsFull, 'utf8').replace(/^\uFEFF/, '');
       const header = parseFirstCsvRow(csv);
       if (header.length !== EXPECTED_THINGS_HEADER.length || header.some((col, i) => col !== EXPECTED_THINGS_HEADER[i])) {
         errors.push(`things.csv: header mismatch (got [${header.join(', ')}])`);
