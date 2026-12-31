@@ -114,13 +114,13 @@ RFC 4180 CSV encoded in UTF-8 with exactly these 16 columns in order:
 
 ## 6. Canonical Table Domains (`tables/<name>.json`)
 
-`EXPORT_TABLES` in `apps/dashboard/lib/export/build-export.ts` defines the 109 exported tables in parent-before-child dependency order:
+`EXPORT_TABLES` in `apps/dashboard/lib/export/build-export.ts` defines the exported tables, in parent-before-child dependency order. The names below are the ones a real export writes; `manifest.counts` has one key for each, and an empty table counts `0`.
 
-1. **Houses & Spatial/Utility Topology:** `properties`, `floors`, `floor_openings`, `rooms`, `house_listing_rooms`, `property_locations`, `property_enrichment`, `property_environment`, `house_shells`, `circuits`, `house_networks`, `network_members`
+1. **Houses & Spatial/Utility Topology:** `properties`, `floors`, `floor_openings`, `rooms`, `shape_history`, `house_listing_rooms`, `property_locations`, `property_enrichment`, `property_environment`, `house_shells`, `circuits`, `house_networks`, `network_members`, `house_drawings`, `render_jobs`
 2. **Things & Sourced Facts:** `assets`, `asset_insights`, `facts`, `house_fields`
 3. **Paint:** `paint_brands`, `paint_colours`, `paint_lines`, `paint_sheens`, `paint_formulas`, `paints`, `paint_surfaces`, `paint_applications`, `paint_samples`
 4. **History & Claims:** `service_events`, `contractors`, `incidents`, `incident_log_entries`
-5. **Papers:** `documents`, `attachments`, `clipped_pages`
+5. **Papers:** `documents`, `attachments`, `clipped_pages`, `outside_text_screen`
 6. **Money:** `acquisitions`, `acquisition_lines`, `quotes`, `quote_lines`, `change_orders`, `project_payments`
 7. **Work & Maintenance:** `projects`, `project_milestones`, `project_list_lines`, `project_versions`, `tasks`, `recurring_schedules`, `project_people`, `schedule_helpers`, `service_event_helpers`, `task_helpers`
 8. **People & Coverage:** `people`, `communications`, `coverage_edges`, `house_people`, `coverage_confirm_requests` (redacts `share_token`), `coverage_confirmations` (omits responder forensics: `share_token`, `ip_address`, `user_agent`)
