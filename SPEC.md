@@ -134,6 +134,22 @@ RFC 4180 CSV encoded in UTF-8 with exactly these 16 columns in order:
 16. **Household:** `access_grants`, `record_comments`, `record_comment_mentions`, `record_comment_links`, `household_invites` (redacts `token`), `access_asks`, `memberships`, `invite_links` (redacts `code`)
 17. **Account & Ledger:** `user_preferences`, `user_settings`, `data_consent`, `consent_ledger`, `mcp_read_log`, `tags`, `entity_tags`, `relationships`, `pending_imports`, `manual_pages`, `ai_cost_log`, `change_log`
 
+### 6.1 Core table columns
+
+Each row in `tables/<name>.json` is a database row, keyed by its column names. [`schemas/core-tables-v1.schema.json`](./schemas/core-tables-v1.schema.json) lists these, with their types. Every listed column is present in every row (`null` when empty). Rows carry further columns that the schema does not list.
+
+| Table | Listed columns |
+|---|---|
+| `properties` | `id`, `label`, `address_line1`, `city`, `state`, `zip`, `year_built`, `square_footage`, `time_zone` |
+| `floors` | `id`, `property_id`, `level`, `label` |
+| `rooms` | `id`, `property_id`, `floor_id`, `name`, `kind` |
+| `circuits` | `id`, `property_id`, `panel_asset_id`, `position`, `label`, `amps` |
+| `assets` | `id`, `property_id`, `room_id`, `circuit_id`, `name`, `category`, `brand`, `model`, `serial_number`, `install_date`, `warranty_expiry`, `replacement_value_cents`, `specifications` |
+| `facts` | `id`, `entity_type`, `entity_id`, `field`, `value`, `source_kind`, `source_ref`, `superseded_by_fact_id` |
+| `service_events` | `id`, `property_id`, `entity_type`, `entity_id`, `title`, `event_date`, `cost_amount`, `cost_currency` |
+| `people` | `id`, `display_name`, `role`, `trade`, `phone`, `email` |
+| `relationships` | `id`, `source_entity_type`, `source_id`, `relationship_type`, `target_entity_type`, `target_id` |
+
 ---
 
 ## 7. Offline HTML Reader (`index.html`) Security & Purity Rules
@@ -153,7 +169,7 @@ Archives MAY additionally include standard interoperability artifacts in optiona
 - `calendar.ics`: RFC 5545 iCalendar feed of upcoming maintenance rhythms and warranty expirations.
 - `cobie.xlsx`: COBie-aligned facility handover workbook (`apps/dashboard/lib/export/cobie.ts`).
 - `spatial/`: Open spatial files (`*.glb`, `*.gltf`, `*.usdz`, `*.ifc`, `*.dxf`, RoomPlan JSON) referenced by `manifest.files` or an optional `manifest.spatial` array.
-- `hpxml/`: Optional ANSI/BPI-2100 HPXML v4.2 home-performance export mapping.
+- `hpxml/`: Optional ANSI/BPI-2100 HPXML v5.0 home-performance export mapping.
 
 ---
 
@@ -161,4 +177,5 @@ Archives MAY additionally include standard interoperability artifacts in optiona
 
 - Within `archive_version: 1`, changes are strictly **additive** (new optional tables in `tables/`, new optional fields in `manifest.json`, new optional columns in table JSON).
 - Existing fields in `manifest.json` and the 16 columns of `things.csv` MUST NOT change meaning or be removed without incrementing `archive_version` to `2`.
+- An earlier copy of the core table schema listed names that exports never wrote (for example `display_name` appeared as `name`, and `zip` as `postal_code`). Correcting the schema changed nothing inside an archive, so `archive_version` stays `1`.
 - Conformant importers (including Homaic's own self-hosted and cloud re-import flows) MUST ignore unknown additive fields and preserve original file checksums.

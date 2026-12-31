@@ -1,0 +1,36 @@
+[
+ {
+  "id": "00000000-0000-4000-9000-000000000002",
+  "label": "Basement",
+  "level": -1,
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "height_m": null,
+  "underlay": null,
+  "height_at": null,
+  "created_at": "2026-12-31T09:02:27.963321+00:00",
+  "updated_at": "2026-12-31T09:02:27.963321+00:00",
+  "elevation_m": null,
+  "height_prov": null,
+  "property_id": "00000000-0000-4000-9000-000000000001",
+  "height_source": null,
+  "stairs_room_id": null,
+  "underlay_attachment_id": null
+ },
+ {
+  "id": "00000000-0000-4000-9000-000000000003",
+  "label": "First floor",
+  "level": 0,
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "height_m": null,
+  "underlay": null,
+  "height_at": null,
+  "created_at": "2026-12-31T09:02:27.963321+00:00",
+  "updated_at": "2026-12-31T09:02:27.963321+00:00",
+  "elevation_m": null,
+  "height_prov": null,
+  "property_id": "00000000-0000-4000-9000-000000000001",
+  "height_source": null,
+  "stairs_room_id": null,
+  "underlay_attachment_id": null
+ }
+]

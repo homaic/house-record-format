@@ -2,143 +2,177 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://homaic.io/schemas/house-record/core-tables-v1.schema.json",
   "title": "Homaic House Record Core Tables v1 (schema_version 2.0)",
-  "description": "Entity definitions for core tables under tables/<name>.json in a Homaic House Record archive.",
+  "description": "Nine core tables under tables/<name>.json in a Homaic House Record archive. The instance is an object keyed by table name; each value is that file's array of rows. Every name listed here is present in every row, null when empty. Rows carry more columns than are listed, and may gain new ones.",
+  "type": "object",
+  "properties": {
+    "properties": {"type": "array", "items": {"$ref": "#/$defs/property"}},
+    "floors": {"type": "array", "items": {"$ref": "#/$defs/floor"}},
+    "rooms": {"type": "array", "items": {"$ref": "#/$defs/room"}},
+    "circuits": {"type": "array", "items": {"$ref": "#/$defs/circuit"}},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "facts": {"type": "array", "items": {"$ref": "#/$defs/fact"}},
+    "service_events": {"type": "array", "items": {"$ref": "#/$defs/service_event"}},
+    "people": {"type": "array", "items": {"$ref": "#/$defs/person"}},
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/relationship"}}
+  },
   "$defs": {
     "uuid": {
       "type": "string",
       "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
     },
-    "isoDate": {
-      "type": ["string", "null"],
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"
-    },
+    "isoDate": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"},
     "property": {
       "type": "object",
-      "required": ["id"],
+      "required": ["id", "label", "address_line1", "city", "state", "zip", "year_built", "square_footage", "time_zone"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "label": { "type": ["string", "null"] },
-        "address_line1": { "type": ["string", "null"] },
-        "city": { "type": ["string", "null"] },
-        "state": { "type": ["string", "null"] },
-        "postal_code": { "type": ["string", "null"] },
-        "year_built": { "type": ["integer", "null"] },
-        "sqft": { "type": ["number", "null"] },
-        "timezone": { "type": ["string", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "label": {"type": ["string", "null"]},
+        "address_line1": {"type": ["string", "null"]},
+        "city": {"type": ["string", "null"]},
+        "state": {"type": ["string", "null"]},
+        "zip": {"type": ["string", "null"]},
+        "year_built": {"type": ["integer", "null"]},
+        "square_footage": {"type": ["integer", "null"]},
+        "time_zone": {"type": ["string", "null"], "description": "IANA time zone name, such as America/Chicago."}
       }
     },
     "floor": {
       "type": "object",
-      "required": ["id", "property_id", "name"],
+      "required": ["id", "property_id", "level", "label"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "name": { "type": "string" },
-        "level_index": { "type": ["integer", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "property_id": {"$ref": "#/$defs/uuid"},
+        "level": {"type": "integer", "description": "0 is the entry floor; negative numbers are below grade."},
+        "label": {"type": ["string", "null"], "description": "The owner's word for the floor."}
       }
     },
     "room": {
       "type": "object",
-      "required": ["id", "property_id", "name"],
+      "required": ["id", "property_id", "floor_id", "name", "kind"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "floor_id": { "type": ["string", "null"] },
-        "name": { "type": "string" },
-        "room_type": { "type": ["string", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "property_id": {"$ref": "#/$defs/uuid"},
+        "floor_id": {"type": ["string", "null"]},
+        "name": {"type": "string"},
+        "kind": {"type": "string", "description": "Today: room, outdoor or roof."}
       }
     },
     "circuit": {
       "type": "object",
-      "required": ["id", "property_id"],
+      "required": ["id", "property_id", "panel_asset_id", "position", "label", "amps"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "panel_asset_id": { "type": ["string", "null"] },
-        "breaker_number": { "type": ["string", "integer", "null"] },
-        "label": { "type": ["string", "null"] },
-        "amps": { "type": ["integer", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "property_id": {"$ref": "#/$defs/uuid"},
+        "panel_asset_id": {"type": ["string", "null"]},
+        "position": {"type": ["string", "null"], "description": "Where the breaker sits in the panel."},
+        "label": {"type": "string"},
+        "amps": {"type": ["integer", "null"]}
       }
     },
     "asset": {
       "type": "object",
-      "required": ["id", "property_id", "name"],
+      "required": [
+        "id",
+        "property_id",
+        "room_id",
+        "circuit_id",
+        "name",
+        "category",
+        "brand",
+        "model",
+        "serial_number",
+        "install_date",
+        "warranty_expiry",
+        "replacement_value_cents",
+        "specifications"
+      ],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "room_id": { "type": ["string", "null"] },
-        "circuit_id": { "type": ["string", "null"] },
-        "name": { "type": "string" },
-        "category": { "type": ["string", "null"] },
-        "brand": { "type": ["string", "null"] },
-        "model": { "type": ["string", "null"] },
-        "serial_number": { "type": ["string", "null"] },
-        "install_date": { "$ref": "#/$defs/isoDate" },
-        "warranty_expiry": { "$ref": "#/$defs/isoDate" },
-        "replacement_value_cents": { "type": ["integer", "null"], "minimum": 0 },
-        "specifications": { "type": ["object", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "property_id": {"type": ["string", "null"]},
+        "room_id": {"type": ["string", "null"]},
+        "circuit_id": {"type": ["string", "null"]},
+        "name": {"type": "string"},
+        "category": {"type": ["string", "null"]},
+        "brand": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "serial_number": {"type": ["string", "null"]},
+        "install_date": {"$ref": "#/$defs/isoDate"},
+        "warranty_expiry": {"$ref": "#/$defs/isoDate"},
+        "replacement_value_cents": {"type": ["integer", "null"], "minimum": 0},
+        "specifications": {"type": "object"}
       }
     },
     "fact": {
       "type": "object",
-      "required": ["id", "entity_type", "entity_id", "fact_key"],
+      "required": [
+        "id",
+        "entity_type",
+        "entity_id",
+        "field",
+        "value",
+        "source_kind",
+        "source_ref",
+        "superseded_by_fact_id"
+      ],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "type": ["string", "null"] },
-        "entity_type": { "type": "string" },
-        "entity_id": { "$ref": "#/$defs/uuid" },
-        "fact_key": { "type": "string" },
-        "value_json": {},
-        "source_kind": { "type": ["string", "null"] },
-        "evidence_document_id": { "type": ["string", "null"] },
-        "superseded_at": { "type": ["string", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "entity_type": {"type": "string"},
+        "entity_id": {"$ref": "#/$defs/uuid"},
+        "field": {"type": "string", "description": "Which detail of the entity this states, such as install_date."},
+        "value": {"description": "Any JSON value."},
+        "source_kind": {"type": ["string", "null"]},
+        "source_ref": {
+          "type": ["string", "null"],
+          "description": "Id of the row holding the evidence, when source_kind has one."
+        },
+        "superseded_by_fact_id": {"type": ["string", "null"], "description": "Null while the fact is current."}
       }
     },
     "service_event": {
       "type": "object",
-      "required": ["id", "property_id"],
+      "required": ["id", "property_id", "entity_type", "entity_id", "title", "event_date", "cost_amount", "cost_currency"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "asset_id": { "type": ["string", "null"] },
-        "title": { "type": ["string", "null"] },
-        "performed_at": { "$ref": "#/$defs/isoDate" },
-        "cost_cents": { "type": ["integer", "null"], "minimum": 0 },
-        "currency": { "type": ["string", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "property_id": {"type": ["string", "null"]},
+        "entity_type": {"type": ["string", "null"]},
+        "entity_id": {"type": ["string", "null"], "description": "With entity_type, what the work was done on."},
+        "title": {"type": "string"},
+        "event_date": {"$ref": "#/$defs/isoDate"},
+        "cost_amount": {"type": ["number", "null"], "description": "In units of cost_currency (dollars, not cents)."},
+        "cost_currency": {"type": "string"}
       }
     },
     "person": {
       "type": "object",
-      "required": ["id", "name"],
+      "required": ["id", "display_name", "role", "trade", "phone", "email"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "name": { "type": "string" },
-        "role": { "type": ["string", "null"] },
-        "trade": { "type": ["string", "null"] },
-        "phone": { "type": ["string", "null"] },
-        "email": { "type": ["string", "null"] }
+        "id": {"$ref": "#/$defs/uuid"},
+        "display_name": {"type": "string"},
+        "role": {"type": ["string", "null"]},
+        "trade": {"type": ["string", "null"]},
+        "phone": {"type": ["string", "null"]},
+        "email": {"type": ["string", "null"]}
       }
     },
     "relationship": {
       "type": "object",
-      "required": ["id", "property_id", "src_kind", "src_id", "relation", "dst_kind", "dst_id"],
+      "required": ["id", "source_entity_type", "source_id", "relationship_type", "target_entity_type", "target_id"],
       "additionalProperties": true,
       "properties": {
-        "id": { "$ref": "#/$defs/uuid" },
-        "property_id": { "$ref": "#/$defs/uuid" },
-        "src_kind": { "type": "string" },
-        "src_id": { "$ref": "#/$defs/uuid" },
-        "relation": { "type": "string" },
-        "dst_kind": { "type": "string" },
-        "dst_id": { "$ref": "#/$defs/uuid" }
+        "id": {"$ref": "#/$defs/uuid"},
+        "source_entity_type": {"type": "string"},
+        "source_id": {"$ref": "#/$defs/uuid"},
+        "relationship_type": {"type": "string"},
+        "target_entity_type": {"type": "string"},
+        "target_id": {"$ref": "#/$defs/uuid"}
       }
     }
   }

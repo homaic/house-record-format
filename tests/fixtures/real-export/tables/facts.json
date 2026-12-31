@@ -1,0 +1,22 @@
+[
+ {
+  "id": "00000000-0000-4000-9000-000000000060",
+  "via": null,
+  "actor": "user",
+  "field": "install_date",
+  "value": "2026-06-01",
+  "method": null,
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "entity_id": "00000000-0000-4000-9000-000000000012",
+  "prov_class": "v",
+  "source_ref": "00000000-0000-4000-9000-000000000041",
+  "source_url": null,
+  "entity_type": "asset",
+  "observed_at": "2026-06-01T00:00:00+00:00",
+  "recorded_at": "2026-12-31T09:02:28.000113+00:00",
+  "recorded_by": null,
+  "source_kind": "document",
+  "agent_client_id": null,
+  "superseded_by_fact_id": null
+ }
+]

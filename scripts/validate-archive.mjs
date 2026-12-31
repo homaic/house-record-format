@@ -7,6 +7,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const EXPECTED_THINGS_HEADER = [
   'Homaic id',
@@ -26,6 +27,52 @@ export const EXPECTED_THINGS_HEADER = [
   'Retired on',
   'Reason',
 ];
+
+const CORE_SCHEMA = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../schemas/core-tables-v1.schema.json', import.meta.url)), 'utf8'),
+);
+
+// The keywords schemaProblems enforces, plus the ones that only describe.
+// Any other keyword throws, so a schema edit cannot be skipped without notice.
+const SCHEMA_KEYWORDS = new Set([
+  '$ref', 'type', 'required', 'properties', 'pattern', 'minimum', 'items',
+  'additionalProperties', 'description', '$schema', '$id', 'title', '$defs',
+]);
+
+const typeOf = (value) => (value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value);
+
+function schemaProblems(schema, value, at) {
+  for (const key of Object.keys(schema)) {
+    if (!SCHEMA_KEYWORDS.has(key) || (key === 'additionalProperties' && schema[key] !== true)) {
+      throw new Error(`core-tables schema uses "${key}", which this validator does not check`);
+    }
+  }
+  if (schema.$ref) return schemaProblems(CORE_SCHEMA.$defs[schema.$ref.replace('#/$defs/', '')], value, at);
+
+  const types = [schema.type ?? []].flat();
+  if (types.length && !types.includes(typeOf(value)) && !(types.includes('integer') && Number.isInteger(value))) {
+    return [`${at}: expected ${types.join(' or ')}, got ${typeOf(value)}`];
+  }
+  const problems = [];
+  if (schema.pattern && typeof value === 'string' && !new RegExp(schema.pattern).test(value)) {
+    problems.push(`${at}: does not match ${schema.pattern}`);
+  }
+  if (schema.minimum !== undefined && typeof value === 'number' && value < schema.minimum) {
+    problems.push(`${at}: below the minimum of ${schema.minimum}`);
+  }
+  if (schema.items && Array.isArray(value)) {
+    value.forEach((item, i) => problems.push(...schemaProblems(schema.items, item, `${at} row ${i}`)));
+  }
+  if (typeOf(value) === 'object') {
+    for (const name of schema.required ?? []) {
+      if (!Object.hasOwn(value, name)) problems.push(`${at}: missing "${name}"`);
+    }
+    for (const [name, child] of Object.entries(schema.properties ?? {})) {
+      if (Object.hasOwn(value, name)) problems.push(...schemaProblems(child, value[name], `${at}.${name}`));
+    }
+  }
+  return problems;
+}
 
 const SHA256_RE = /^[a-f0-9]{64}$/;
 const UNSAFE_SEG_RE = /(^|\/)(\.\.?|\\|\0)|^\/|\\/;
@@ -160,6 +207,7 @@ export function validateArchiveDir(dirPath) {
   // 4. tables/<name>.json integrity, row counts & capability-token redaction
   const redactedMap = manifest.redacted && typeof manifest.redacted === 'object' ? manifest.redacted : {};
   const tablesObj = manifest.tables && typeof manifest.tables === 'object' ? manifest.tables : {};
+  let tablesMatchedToSchema = 0;
   for (const [tableName, meta] of Object.entries(tablesObj)) {
     const tableFull = checkEntry(`table:${tableName}`, meta?.path, meta?.sha256);
     if (!tableFull) continue;
@@ -179,6 +227,10 @@ export function validateArchiveDir(dirPath) {
     }
     if (manifest.counts && typeof manifest.counts[tableName] === 'number' && manifest.counts[tableName] !== rows.length) {
       errors.push(`table:${tableName}: manifest.counts mismatch (${manifest.counts[tableName]} vs ${rows.length})`);
+    }
+    if (Object.hasOwn(CORE_SCHEMA.properties, tableName)) {
+      tablesMatchedToSchema += 1;
+      errors.push(...schemaProblems(CORE_SCHEMA.properties[tableName], rows, `table:${tableName}`));
     }
     // Verify every declared redacted capability column is null/undefined in every row
     const redactedCols = Array.isArray(redactedMap[tableName]) ? redactedMap[tableName] : [];
@@ -230,6 +282,7 @@ export function validateArchiveDir(dirPath) {
       schema_version: manifest.schema_version,
       papers: manifest.papers,
       tables_checked: Object.keys(tablesObj).length,
+      tables_matched_to_schema: tablesMatchedToSchema,
       files_checked: filesList.length,
     },
   };
