@@ -5,9 +5,9 @@
   "address_line1": "671 Lincoln Ave",
   "city": "Winnetka",
   "state": "IL",
-  "postal_code": "60093",
+  "zip": "60093",
   "year_built": 1921,
-  "sqft": 4250,
-  "timezone": "America/Chicago"
+  "square_footage": 4250,
+  "time_zone": "America/Chicago"
  }
 ]

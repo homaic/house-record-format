@@ -1,0 +1,8 @@
+﻿Homaic id,House,Thing,Kind,Count,Where,Installed,Condition,Each to replace (USD),Total to replace (USD),Brand,Model,Serial number,Warranty until,Retired on,Reason
+00000000-0000-4000-9000-000000000010,Made-up home,Breaker panel,Electrical panel,1,Utility room,2004-05-01,,,,Acme,P-100,SN-1,,,
+00000000-0000-4000-9000-000000000011,Made-up home,Old dishwasher,Dishwasher,1,Kitchen,2012-03-01,,,,Acme,DW-100,SN-2,,,
+00000000-0000-4000-9000-000000000012,Made-up home,Dishwasher,Dishwasher,1,Kitchen,2026-06-01,,,,Acme,DW-200,SN-3,2028-06-01,,
+00000000-0000-4000-9000-000000000013,Made-up home,Dishwasher drain pump,Part,1,,2026-06-01,,,,Acme,PU-1,SN-4,,,
+00000000-0000-4000-9000-000000000014,Made-up home,Main water shut-off,Valve,1,Utility room,,,,,,,,,,
+00000000-0000-4000-9000-000000000015,Made-up home,Smart plug,Plug,1,Utility room,2025-01-01,,,,Acme,PL-1,,,,
+00000000-0000-4000-9000-000000000016,Made-up home,Sump pump,Pump,1,Utility room,2020-09-01,,,,Acme,SP-1,SN-5,,,

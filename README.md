@@ -8,8 +8,8 @@ Every Homaic archive opens on any computer without Homaic, without an internet c
 
 - [`SPEC.md`](./SPEC.md) · Normative specification of `homaic-archive` v1 (`schema_version: "2.0"`), matching Homaic's live `/api/export/archive` output byte for byte.
 - [`schemas/manifest-v1.schema.json`](./schemas/manifest-v1.schema.json) · JSON Schema (Draft 2020-12) for `manifest.json`.
-- [`schemas/core-tables-v1.schema.json`](./schemas/core-tables-v1.schema.json) · JSON Schema (Draft 2020-12) for the core record tables (`properties`, `floors`, `rooms`, `circuits`, `house_networks`, `network_members`, `assets`, `facts`, `service_events`, `documents`, `attachments`, `pending_imports`, `people`, `projects`, `quotes`, `tasks`, `recurring_schedules`, `relationships`).
-- [`scripts/validate-archive.mjs`](./scripts/validate-archive.mjs) · Zero-dependency Node.js validator that verifies manifest integrity, every SHA-256 file checksum, `things.csv` column contract, offline `index.html` purity (zero `<script>` tags, zero external URLs), safe relative paths, and capability-token redaction.
+- [`schemas/core-tables-v1.schema.json`](./schemas/core-tables-v1.schema.json) · JSON Schema (Draft 2020-12) for nine core record tables (`properties`, `floors`, `rooms`, `circuits`, `assets`, `facts`, `service_events`, `people`, `relationships`), using the column names a Homaic export writes. It does not yet cover the other tables.
+- [`scripts/validate-archive.mjs`](./scripts/validate-archive.mjs) · Zero-dependency Node.js validator that verifies manifest integrity, every SHA-256 file checksum, the nine core tables against their schema, `things.csv` column contract, offline `index.html` purity (zero `<script>` tags, zero external URLs), safe relative paths, and capability-token redaction.
 - [`examples/671-lincoln/`](./examples/671-lincoln/) · Scrubbed, self-contained sample archive that passes validation out of the box.
 - [`tests/validate-archive.test.mjs`](./tests/validate-archive.test.mjs) · Automated test suite (`node --test`).
 
@@ -19,7 +19,7 @@ Every Homaic archive opens on any computer without Homaic, without an internet c
 # Validate the included 671 Lincoln sample archive
 node scripts/validate-archive.mjs examples/671-lincoln
 
-# Run the validator test suite
+# Run the validator test suite (includes an export of a made-up home)
 node --test tests/validate-archive.test.mjs
 ```
 

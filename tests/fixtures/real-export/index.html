@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Your Homaic record</title>
+<style>
+:root { color-scheme: light dark; --ink: #1d1d1f; --soft: #5f6368; --line: #e3e3e6; --link: #2e4edd; --bg: #fbfbf8; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ececec; --soft: #a4a7ad; --line: #34363a; --link: #8fa2ff; --bg: #161718; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 22px; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; margin: 40px 0 4px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.things > li, .history > li, .people > li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+/* a wrapped segment's baseline is its last line, so the day holds to the top on the body's line */
+.history > li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 12px; align-items: start; }
+.history .day { line-height: 24px; }
+@media (max-width: 420px) { .history > li { display: block; } .history .day { display: block; } .history .day:empty { display: none; } }
+.s1-dotline { display: inline-block; max-width: 100%; clip-path: inset(-22px 0); }
+:root { --dot-box: 0.53em; }
+.s1-dotline__in { display: block; margin-left: calc(-1 * var(--dot-box)); }
+.s1-dotline__in > .s1-dotseg:first-child { margin-left: var(--dot-box); }
+.s1-dotline__in > .s1-dotseg:first-child { max-width: calc(100% - var(--dot-box)); }
+.s1-dotseg { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
+.s1-date { display: inline-block; max-width: 100%; }
+.s1-addr-host { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
+a .s1-addr-host { text-decoration: inherit; text-decoration-color: currentColor; }
+.s1-dotseg__dot { position: absolute; left: 0; top: 0; width: var(--dot-box); white-space: nowrap; }
+.s1-dotline__in > .s1-dotseg + .s1-dotseg { position: relative; padding-left: var(--dot-box); }
+a :is(.s1-dotline, .s1-dotline__in) { text-decoration: inherit; text-decoration-color: transparent; }
+a :is(.s1-dotseg, .s1-date) { text-decoration: inherit; text-decoration-color: currentColor; }
+.thing { font-weight: 500; }
+.unread { margin: 16px 0 0; font-weight: 600; }
+.photos, .files { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.files { flex-direction: column; gap: 4px; }
+.photos { gap: 8px; }
+.photos li { width: 120px; }
+.photos .quiet { display: block; margin-top: 4px; }
+.photos img { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+.quiet, .made, footer { color: var(--soft); font-size: 14px; }
+a { color: var(--link); }
+footer { margin-top: 48px; }
+@media print { :root { --bg: #fff; --ink: #000; --soft: #444; --link: #000; } main { max-width: none; padding: 0; } section { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Your Homaic record</h1>
+<p class="made">Taken Dec 31, 2026</p>
+
+<section><h2>Made-up home</h2><h3>Kitchen</h3><ul class="things"><li><span class="thing">Dishwasher</span><ul class="files"><li><a href="files/Made-up%20home/Dishwasher/receipt.txt">receipt.txt</a></li></ul></li><li><span class="thing">Old dishwasher</span></li></ul><h3>Utility room</h3><ul class="things"><li><span class="thing">Breaker panel</span></li><li><span class="thing">Main water shut-off</span></li><li><span class="thing">Smart plug</span></li><li><span class="thing">Sump pump</span></li></ul><h3>Not in a room</h3><ul class="things"><li><span class="thing">Dishwasher drain pump</span></li></ul><h3>History</h3><ul class="history"><li><span class="day quiet">Jun 1, 2026</span> <span class="s1-dotline"><span class="s1-dotline__in"><span class="s1-dotseg">Installed the dishwasher</span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span>Dishwasher</span></span></span></li></ul></section>
+<section><h2>People</h2><ul class="people"><li><span class="s1-dotline"><span class="s1-dotline__in"><span class="s1-dotseg">Example Plumbing</span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span>Plumbing</span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span>555-0100</span></span></span></li><li><span class="s1-dotline"><span class="s1-dotline__in"><span class="s1-dotseg">Pat Example</span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span>555-0101</span></span></span></li></ul></section>
+<footer><span class="s1-dotline"><span class="s1-dotline__in"><span class="s1-dotseg"><a href="things.csv">things.csv</a></span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span><a href="README.txt">README.txt</a></span> <span class="s1-dotseg"><span class="s1-dotseg__dot">· </span><a href="manifest.json">manifest.json</a></span></span></span></footer>
+</main>
+</body>
+</html>

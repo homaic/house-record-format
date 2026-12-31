@@ -1,0 +1,461 @@
+{
+  "format": "homaic-archive",
+  "archive_version": 1,
+  "schema_version": "2.0",
+  "generated_at": "2026-12-31T12:00:00.000Z",
+  "user_id": "00000000-0000-4000-8000-000000000001",
+  "options": {
+    "include_demo_data": false,
+    "include_condition_records": false
+  },
+  "counts": {
+    "properties": 1,
+    "floors": 2,
+    "floor_openings": 0,
+    "rooms": 2,
+    "shape_history": 0,
+    "house_listing_rooms": 0,
+    "property_locations": 0,
+    "property_enrichment": 0,
+    "property_environment": 0,
+    "house_shells": 0,
+    "circuits": 1,
+    "house_networks": 0,
+    "network_members": 0,
+    "assets": 7,
+    "asset_insights": 0,
+    "facts": 1,
+    "house_fields": 0,
+    "paint_brands": 0,
+    "paint_colours": 0,
+    "paint_lines": 0,
+    "paint_sheens": 0,
+    "paint_formulas": 0,
+    "paints": 0,
+    "paint_surfaces": 0,
+    "paint_applications": 0,
+    "paint_samples": 0,
+    "service_events": 1,
+    "contractors": 0,
+    "incidents": 0,
+    "incident_log_entries": 0,
+    "documents": 0,
+    "attachments": 1,
+    "clipped_pages": 0,
+    "acquisitions": 0,
+    "acquisition_lines": 0,
+    "quotes": 0,
+    "quote_lines": 0,
+    "change_orders": 0,
+    "project_payments": 0,
+    "projects": 0,
+    "project_milestones": 0,
+    "project_list_lines": 0,
+    "project_versions": 0,
+    "tasks": 0,
+    "recurring_schedules": 0,
+    "project_people": 0,
+    "schedule_helpers": 0,
+    "service_event_helpers": 0,
+    "task_helpers": 0,
+    "people": 2,
+    "communications": 0,
+    "coverage_edges": 0,
+    "house_people": 0,
+    "coverage_confirm_requests": 0,
+    "coverage_confirmations": 0,
+    "home_warranty_plans": 0,
+    "home_warranty_add_ons": 0,
+    "home_warranty_renewals": 0,
+    "home_warranty_plan_documents": 0,
+    "warranty_claims": 0,
+    "warranty_coverage": 0,
+    "situations": 0,
+    "safeguards": 0,
+    "safeguard_assets": 0,
+    "house_rules": 0,
+    "kits": 0,
+    "kit_items": 0,
+    "kit_lines": 0,
+    "want_lists": 0,
+    "wants": 0,
+    "want_candidates": 0,
+    "want_list_shares": 0,
+    "decision_records": 0,
+    "comparison_matrices": 0,
+    "comparison_criteria": 0,
+    "comparison_options": 0,
+    "comparison_cells": 0,
+    "configurator_sessions": 0,
+    "configurator_events": 0,
+    "configurator_responses": 0,
+    "configurator_outputs": 0,
+    "configurator_share_links": 0,
+    "property_briefs": 0,
+    "brief_responses": 0,
+    "brief_response_components": 0,
+    "brief_response_references": 0,
+    "brief_response_ai_reads": 0,
+    "brief_synthesis": 0,
+    "brief_context_checks": 0,
+    "brief_workflows": 0,
+    "walkthroughs": 0,
+    "walkthrough_assets": 0,
+    "chat_threads": 0,
+    "chat_sessions": 0,
+    "chat_messages": 0,
+    "chat_feedback": 0,
+    "thoughts": 0,
+    "chat_capture_samples": 0,
+    "homaic_notes": 0,
+    "homaic_note_messages": 0,
+    "survey_responses": 0,
+    "watchers": 0,
+    "watcher_events": 0,
+    "share_links": 1,
+    "job_shares": 0,
+    "job_share_acts": 0,
+    "job_share_upload_seats": 0,
+    "pile_member_seats": 0,
+    "render_jobs": 0,
+    "house_drawings": 0,
+    "kit_shares": 0,
+    "house_requests": 0,
+    "visit_shares": 0,
+    "pick_shares": 0,
+    "house_links": 0,
+    "quote_shares": 0,
+    "timeline_shares": 0,
+    "prepare_shares": 0,
+    "calendar_feeds": 0,
+    "property_inbound_addresses": 0,
+    "access_grants": 0,
+    "record_comments": 0,
+    "record_comment_mentions": 0,
+    "record_comment_links": 0,
+    "household_invites": 0,
+    "access_asks": 0,
+    "memberships": 0,
+    "invite_links": 0,
+    "user_preferences": 0,
+    "user_settings": 0,
+    "data_consent": 0,
+    "consent_ledger": 0,
+    "mcp_read_log": 0,
+    "tags": 0,
+    "entity_tags": 0,
+    "relationships": 13,
+    "pending_imports": 0,
+    "manual_pages": 0,
+    "ai_cost_log": 0,
+    "outside_text_screen": 0,
+    "change_log": 0
+  },
+  "withheld": {},
+  "redacted": {
+    "property_enrichment": [
+      "enrichment.owner_names",
+      "enrichment.owner_type",
+      "enrichment.owner_occupied",
+      "enrichment.owner_mailing_address",
+      "raw_response.owner",
+      "raw_response.ownerOccupied"
+    ],
+    "coverage_confirm_requests": [
+      "share_token"
+    ],
+    "want_list_shares": [
+      "token"
+    ],
+    "configurator_share_links": [
+      "share_token"
+    ],
+    "property_briefs": [
+      "share_token"
+    ],
+    "homaic_notes": [
+      "reply_token"
+    ],
+    "share_links": [
+      "token"
+    ],
+    "job_shares": [
+      "token"
+    ],
+    "kit_shares": [
+      "token"
+    ],
+    "visit_shares": [
+      "token"
+    ],
+    "pick_shares": [
+      "token"
+    ],
+    "house_links": [
+      "token"
+    ],
+    "quote_shares": [
+      "token"
+    ],
+    "timeline_shares": [
+      "token"
+    ],
+    "prepare_shares": [
+      "token"
+    ],
+    "calendar_feeds": [
+      "token_hash"
+    ],
+    "property_inbound_addresses": [
+      "token"
+    ],
+    "household_invites": [
+      "token"
+    ],
+    "invite_links": [
+      "code"
+    ]
+  },
+  "errors": {},
+  "file_errors": [],
+  "papers": "inside",
+  "readme": {
+    "path": "README.txt",
+    "sha256": "235e6d4121c33e4c4bead8fdb9f73b68f6a23664bc0f830afd462725a4f7f875"
+  },
+  "index": {
+    "path": "index.html",
+    "sha256": "7d7a294d012e13fa9a2409684cea37ab6c86bbe4bac2fe06e40e67b97f6b8fd6"
+  },
+  "things": {
+    "path": "things.csv",
+    "rows": 7,
+    "sha256": "868ea7f33f8d0ee920ab0e089506bb906e2e27265fde51332f5aa49943cd99cf"
+  },
+  "tables": {
+    "properties": {
+      "path": "tables/properties.json",
+      "rows": 1,
+      "sha256": "a6062f61417e263f0d6c30e7a76731ad42fa3511d823c50f24347ff37d823960"
+    },
+    "floors": {
+      "path": "tables/floors.json",
+      "rows": 2,
+      "sha256": "8037e768009dfd5a2e8b981e964f058ce7bb7ca7fb241760f85c8ea6f12d30be"
+    },
+    "rooms": {
+      "path": "tables/rooms.json",
+      "rows": 2,
+      "sha256": "e583ac4663146c07b2dbcc60681096e6e5324f48d9091dbb3899cb5b19fc62b0"
+    },
+    "circuits": {
+      "path": "tables/circuits.json",
+      "rows": 1,
+      "sha256": "cb2f1aba077cb2319788fdf6a465e969ff0d1ddf25b3672107c50c837fe630bf"
+    },
+    "assets": {
+      "path": "tables/assets.json",
+      "rows": 7,
+      "sha256": "7660f465268930443af8a52c72275493235960fb07872a98615db47d2fa51694"
+    },
+    "facts": {
+      "path": "tables/facts.json",
+      "rows": 1,
+      "sha256": "6e758748cc6e419e9b9d5301f519f16cd05954f82b5d9df9fe48d3085d1754f3"
+    },
+    "service_events": {
+      "path": "tables/service_events.json",
+      "rows": 1,
+      "sha256": "a485b0834c032d0e8aac14152f880edd06ba008c25ebd481a2cd87a45dff083c"
+    },
+    "attachments": {
+      "path": "tables/attachments.json",
+      "rows": 1,
+      "sha256": "e621ca90ac4b564488cd82b134101cef49d1f728df015ef0638b796e57abf2f1"
+    },
+    "people": {
+      "path": "tables/people.json",
+      "rows": 2,
+      "sha256": "aacd8a93b29adabb92df3916f57a3515b98e14a608324aa4d368d31e2b2afa8b"
+    },
+    "share_links": {
+      "path": "tables/share_links.json",
+      "rows": 1,
+      "sha256": "176418c3a11a87851c39b2d64c57f89ebda7e1223ca54872f750936c5ca12b46"
+    },
+    "relationships": {
+      "path": "tables/relationships.json",
+      "rows": 13,
+      "sha256": "4608f8b54b296c92ea0cea8b19676798daacad03d083a01880ef6f34104d18df"
+    }
+  },
+  "files": [
+    {
+      "path": "files/Made-up home/Dishwasher/receipt.txt",
+      "bucket": "attachments",
+      "storage_path": "00000000-0000-4000-8000-000000000001/asset/dishwasher/receipt.txt",
+      "table": "attachments",
+      "row_id": "00000000-0000-4000-9000-000000000061",
+      "name": "receipt.txt",
+      "mime": "text/plain",
+      "bytes": 57,
+      "sha256": "250a250ec6f198b84f242c6fa00c56877f6bc38c1be2093c68f2278cd29377e3"
+    }
+  ],
+  "homaic_brings_back": [
+    "assets"
+  ],
+  "brings_back_note": "Homaic brings your things back in from this archive. Everything else stays whole in the file.",
+  "excluded_by_design": [
+    {
+      "name": "ai_suggestions",
+      "label": "Changes your AI suggested",
+      "reason": "what a connected AI asked to change; every change you kept is in your things, to-dos and history"
+    },
+    {
+      "name": "member_drafts",
+      "label": "Adds waiting for you",
+      "reason": "what your household proposed and you have not kept yet; every one you kept is in your things and to-dos"
+    },
+    {
+      "name": "user_model_keys",
+      "label": "Your AI key",
+      "reason": "your API key; keys never go in an export. Remove it any time on the AI settings page"
+    },
+    {
+      "name": "surveys",
+      "label": "Surveys",
+      "reason": "the questions Homaic asks households, written by Homaic; your own answers are in the export"
+    },
+    {
+      "name": "ai_quota_state",
+      "label": "Daily AI meters",
+      "reason": "recounted from use each day"
+    },
+    {
+      "name": "rate_limit_buckets",
+      "label": "Rate limits",
+      "reason": "how often you can call Homaic, not your record"
+    },
+    {
+      "name": "outside_text_screen_try",
+      "label": "Checks that did not finish",
+      "reason": "how many times a check of a note or paper for planted instructions failed; it holds no words from the record and is cleared once the check answers"
+    },
+    {
+      "name": "security_audit_log",
+      "label": "Security log",
+      "reason": "Homaic’s own security log about the service, kept on its servers"
+    },
+    {
+      "name": "house_troubles",
+      "label": "Live troubles and steps marked",
+      "reason": "A trouble live on your house. A Call 911 press on a gas, CO, fire or burning panel card opens one, which stays until All clear or 12 hours with no press. Steps marked on any other trouble card stay for 12 hours, or until a Call or Dismiss ends them. A Call press is saved as a press; Homaic cannot tell whether the call went through. Troubles closed or idle for more than 30 days are removed when someone next marks a step on this house"
+    },
+    {
+      "name": "conversation_seen",
+      "label": "Where you last looked",
+      "reason": "When you last opened each conversation, for the Messages dot; it holds no words from the record"
+    },
+    {
+      "name": "pile_ai_declined",
+      "label": "Finds you said no to",
+      "reason": "A code for each thing an AI found that you said no to; it holds no words from the record"
+    },
+    {
+      "name": "house_visits",
+      "label": "When you last opened Today",
+      "reason": "When you last opened Today on each house, for the \"Since\" card; it holds no words from the record"
+    },
+    {
+      "name": "house_listing",
+      "label": "Listing photos",
+      "reason": "Photos of your house from its public listing. They stay on the listing site, so the export has no copy"
+    },
+    {
+      "name": "stripe_customers / stripe_subscriptions",
+      "label": "Billing IDs",
+      "reason": "billing reference IDs that only mean something to Stripe"
+    },
+    {
+      "name": "oauth_clients / oauth_grants",
+      "label": "Connected-tool sign-ins",
+      "reason": "sign-in credentials for connected tools; never exported. End one with Disconnect on the “Your AI, connected” page"
+    },
+    {
+      "name": "push_devices / reminder_days",
+      "label": "Reminders",
+      "reason": "the address Homaic sends your phone’s reminders to, and the days a reminder went; neither holds words from the record"
+    },
+    {
+      "name": "outbound_send_log",
+      "label": "Message send times",
+      "reason": "when Homaic sent you an email or phone notification, and which kind; it holds no message words or addresses"
+    },
+    {
+      "name": "door_codes",
+      "label": "Phone sign-in codes",
+      "reason": "codes that sign a phone in, from the app or a QR on a computer; good for a minute or two, spent once, never exported"
+    },
+    {
+      "name": "account_sign_outs",
+      "label": "Last sign-out of other devices",
+      "reason": "when you last pressed Sign out other devices, so codes made before then open nothing; it holds no words from the record"
+    },
+    {
+      "name": "sign_in_links",
+      "label": "Last sign-in link",
+      "reason": "a fingerprint of the last sign-in link Homaic made for your phone or a computer code, and when one last replaced a code emailed to you, so a code you are typing keeps working; it holds no words from the record"
+    },
+    {
+      "name": "account_deletions",
+      "label": "Account deletion status",
+      "reason": "where a deletion stands"
+    },
+    {
+      "name": "house_graces",
+      "label": "Second house window",
+      "reason": "when the window for a second house opened and when it ends; Homaic sets it, and it holds nothing from the record"
+    },
+    {
+      "name": "feature_flag_overrides",
+      "label": "Feature switches",
+      "reason": "Homaic’s switches for turning features on, not your record"
+    },
+    {
+      "name": "link_suggestions / orphan_candidates",
+      "label": "Suggested links",
+      "reason": "Homaic’s suggestions you have not confirmed; only what you confirmed is your record"
+    },
+    {
+      "name": "gmail_suggestions",
+      "label": "Gmail finds you did not import",
+      "reason": "what a look in your Gmail found and you have not imported; headers only, gone in about a month. What you imported is in your documents"
+    },
+    {
+      "name": "access & metrics logs",
+      "label": "Access and usage logs",
+      "reason": "view-by-view usage logs (who opened a brief or a shared link, Project Plan usage)"
+    },
+    {
+      "name": "brief_responses / coverage_confirmations: share_token, ip_address, user_agent",
+      "label": "Responders’ link, address and browser",
+      "reason": "the answers people sent you are in the file; the link they used, their network address and their browser stay out, because those are about them, not your record"
+    },
+    {
+      "name": "homaic_notes: journey_owner, theme_slug",
+      "label": "How Homaic sorts your notes",
+      "reason": "a label our team adds to group recurring issues; your words and our replies are in the file"
+    },
+    {
+      "name": "gmail_connections",
+      "label": "Your Gmail connection",
+      "reason": "a credential; it is never exported. Reconnect it any time. What it brought in is in your documents"
+    },
+    {
+      "name": "apple_signin_tokens",
+      "label": "Sign in with Apple",
+      "reason": "a sign-in credential kept so Homaic can revoke Apple access when your account is deleted; never exported"
+    }
+  ]
+}
