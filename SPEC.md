@@ -91,7 +91,7 @@ Optional pagination fields:
 
 ## 5. `things.csv` Contract
 
-RFC 4180 CSV encoded in UTF-8 with exactly these 16 columns in order:
+RFC 4180 CSV encoded in UTF-8 with exactly the 16 columns below, in order. The file may start with a UTF-8 byte order mark (`EF BB BF`), which Homaic writes so that spreadsheet apps read the text correctly. Readers MUST NOT treat the mark as part of the first column name. The SHA-256 in `manifest.json` covers the file as stored, mark included.
 
 1. `Homaic id` (UUID)
 2. `House` (house display label or address line)

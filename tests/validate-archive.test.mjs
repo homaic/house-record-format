@@ -109,12 +109,11 @@ test('errors without INCOMPLETE.txt are rejected', () => {
   }
 });
 
-// Intent: the published schema uses the names a real Homaic export writes.
-// The things.csv header is left out: the export starts it with a byte order
-// mark that the header check does not accept yet.
-test('a real export of a made-up home passes every check of its tables and files', () => {
+// Intent: the validator accepts what a real Homaic export writes: the column
+// names in the published schema, and the byte order mark that starts things.csv.
+test('a real export of a made-up home passes every check', () => {
   const res = validateArchiveDir(REAL_EXPORT);
-  assert.deepEqual(res.errors.filter((e) => !e.startsWith('things.csv: header mismatch')), []);
+  assert.deepEqual(res.errors, []);
   assert.equal(res.summary.tables_matched_to_schema, 9);
 });
 
