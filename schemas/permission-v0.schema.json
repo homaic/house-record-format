@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homaic.io/schemas/house-record/permission-v0.schema.json",
+  "title": "Homaic Home Permission v0 (Draft)",
+  "description": "Draft v0 schema for one ODRL 2.2 home permission in the Homaic House Record Format. Live permissions, tokens, and codes never travel in an exported home record.",
+  "type": "object",
+  "required": [
+    "@context",
+    "@type",
+    "uid",
+    "profile",
+    "conflict",
+    "assigner",
+    "assignee",
+    "home:home",
+    "home:job",
+    "home:starts",
+    "home:ends",
+    "home:statusAt",
+    "home:logAt",
+    "permission",
+    "prohibition"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "@context": {
+      "description": "W3C ODRL 2.2 JSON-LD context and the Homaic home-permission v0 vocabulary.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "minItems": 1 }
+      ]
+    },
+    "@type": {
+      "const": "Agreement"
+    },
+    "uid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "const": "https://homaic.io/schemas/house-record/permission-v0"
+    },
+    "conflict": {
+      "const": "prohibit",
+      "description": "Bans and house rules always beat a permission."
+    },
+    "assigner": {
+      "type": "object",
+      "required": ["uid"],
+      "properties": {
+        "uid": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" }
+      }
+    },
+    "assignee": {
+      "type": "object",
+      "required": ["uid", "home:kind", "home:actsFor"],
+      "properties": {
+        "uid": { "type": "string", "minLength": 1 },
+        "home:kind": {
+          "type": "string",
+          "enum": ["ai", "pro", "sitter", "seat", "robot", "device"]
+        },
+        "home:actsFor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The person or organization the helper acts for."
+        }
+      }
+    },
+    "home:home": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the property (schema:House) this permission covers."
+    },
+    "home:job": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the job this permission serves."
+    },
+    "home:starts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "home:ends": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "home:statusAt": {
+      "type": "string",
+      "format": "uri",
+      "description": "Live status / revocation endpoint (OAuth Token Revocation style). W3C Bitstring Status List is a later option."
+    },
+    "home:logAt": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where acts taken under this permission are logged."
+    },
+    "home:totalBudget": {
+      "type": "object",
+      "description": "AP2-aligned spending cap shared across all helpers on home:job.",
+      "required": ["max", "perAct", "currency"],
+      "properties": {
+        "max": { "type": "number", "minimum": 0 },
+        "perAct": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "permission": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "target"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "pattern": "^home:[a-z]+\\.[a-z_]+$"
+          },
+          "target": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "duty": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["action"],
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": ["obtainConsent", "inform"]
+                },
+                "home:each": { "type": "string" },
+                "home:when": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prohibition": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "target"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "pattern": "^(\\*|home:[a-z]+\\.[a-z_]+)$"
+          },
+          "target": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "home:why": { "type": "string" }
+        }
+      }
+    }
+  }
+}

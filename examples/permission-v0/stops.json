@@ -1,0 +1,6 @@
+{
+  "note": "Simulated live revocation status returned by home:statusAt. Made-up data only.",
+  "stops": {
+    "ai:gemini": "2027-01-20T09:00:00-07:00"
+  }
+}

@@ -13,7 +13,7 @@
 1. **File over app:** Every home record archive must remain readable decades from now using standard operating system tools (an unzip utility, a web browser with networking disabled, a spreadsheet app, and a JSON parser).
 2. **Originals are archival:** User-uploaded files (PDFs, JPEGs, PNGs, manuals, invoices, inspection reports, scans) are stored byte for byte with zero recompression (`ZIP` method `0` / `STORE`). Derived thumbnails or downscaled working copies are omitted.
 3. **Honest absence over silent defaults:** An unknown replacement cost is `""` in CSV (never `"0.00"`). A failed table read appears in `manifest.errors` and `INCOMPLETE.txt` (never as an empty array claiming zero records). Withheld condition-class records appear in `manifest.withheld`.
-4. **Capabilities never travel in portable files:** Live share link tokens, invite codes, calendar feed token hashes, inbound email tokens, API keys, and OAuth credentials are redacted to `null` (and listed in `manifest.redacted`) or excluded by design (`manifest.excluded_by_design`).
+4. **Capabilities never travel in portable files:** Live share link tokens, invite codes, calendar feed token hashes, inbound email tokens, API keys, OAuth credentials, live helper permissions (see the draft [`PERMISSION-V0.md`](./PERMISSION-V0.md) specification), and door or alarm codes are redacted to `null` (and listed in `manifest.redacted`) or excluded by design (`manifest.excluded_by_design`).
 5. **Deterministic provenance:** Every file entry written into the archive has its lowercase hex SHA-256 digest recorded in `manifest.json`.
 
 ---

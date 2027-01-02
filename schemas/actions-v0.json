@@ -1,0 +1,279 @@
+{
+  "version": "0",
+  "status": "draft",
+  "profile": "https://homaic.io/schemas/house-record/permission-v0",
+  "advance_policy": "small_reversible_only",
+  "levels": [
+    "alone",
+    "in_advance",
+    "each_time",
+    "owner_only",
+    "never"
+  ],
+  "actions": [
+    {
+      "id": "look.counts",
+      "odrl_action": "home:look.counts",
+      "group": "Look",
+      "action": "See counts and gaps only",
+      "needs_first": "A live permission for this home",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Nothing; one line in the log",
+      "how_to_undo": "Nothing to undo",
+      "level": "alone"
+    },
+    {
+      "id": "look.record",
+      "odrl_action": "home:look.record",
+      "group": "Look",
+      "action": "Read rooms, assets, and jobs",
+      "needs_first": "The rooms or job named",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Nothing; one line in the log",
+      "how_to_undo": "Stop ends further reading. What was read stays read",
+      "level": "alone"
+    },
+    {
+      "id": "look.private",
+      "odrl_action": "home:look.private",
+      "group": "Look",
+      "action": "Read loan, insurance, or income papers",
+      "needs_first": "The paper named",
+      "who_may_approve": "Owner only",
+      "what_it_changes": "Nothing; one line in the log",
+      "how_to_undo": "Cannot be undone once read",
+      "level": "each_time"
+    },
+    {
+      "id": "record.add",
+      "odrl_action": "home:record.add",
+      "group": "Record",
+      "action": "Suggest a new entry",
+      "needs_first": "A source or a reason",
+      "who_may_approve": "Owner or a household editor",
+      "what_it_changes": "A waiting entry; the record changes only at Keep",
+      "how_to_undo": "Undo removes what Keep made",
+      "level": "each_time"
+    },
+    {
+      "id": "record.change",
+      "odrl_action": "home:record.change",
+      "group": "Record",
+      "action": "Suggest a change to an entry",
+      "needs_first": "The entry as it reads now",
+      "who_may_approve": "Owner or a household editor",
+      "what_it_changes": "A waiting change; the old value is kept",
+      "how_to_undo": "Undo puts the old value back",
+      "level": "each_time"
+    },
+    {
+      "id": "record.job_done",
+      "odrl_action": "home:record.job_done",
+      "group": "Record",
+      "action": "Say a job is finished",
+      "needs_first": "An open job",
+      "who_may_approve": "Owner or a household editor",
+      "what_it_changes": "The job and its date",
+      "how_to_undo": "Undo reopens the job",
+      "level": "each_time"
+    },
+    {
+      "id": "record.delete",
+      "odrl_action": "home:record.delete",
+      "group": "Record",
+      "action": "Delete an entry",
+      "needs_first": "The entry",
+      "who_may_approve": "Owner only",
+      "what_it_changes": "Removes it",
+      "how_to_undo": "Undo for a short time",
+      "level": "owner_only"
+    },
+    {
+      "id": "home.switch",
+      "odrl_action": "home:home.switch",
+      "group": "Home",
+      "action": "Switch a light, plug, fan, blind, or scene",
+      "needs_first": "The device and what it powers; not marked Keep on; ticked by name",
+      "who_may_approve": "Owner",
+      "what_it_changes": "The device",
+      "how_to_undo": "Switch it back",
+      "level": "in_advance"
+    },
+    {
+      "id": "home.thermostat",
+      "odrl_action": "home:home.thermostat",
+      "group": "Home",
+      "action": "Set the thermostat within a range",
+      "needs_first": "The range the owner set",
+      "who_may_approve": "Owner",
+      "what_it_changes": "The set temperature",
+      "how_to_undo": "Put the old number back",
+      "level": "each_time"
+    },
+    {
+      "id": "home.water_close",
+      "odrl_action": "home:home.water_close",
+      "group": "Home",
+      "action": "Close the water main",
+      "needs_first": "A tested motor valve; what goes dry",
+      "who_may_approve": "Owner",
+      "what_it_changes": "No water in the home",
+      "how_to_undo": "Only a person may open it again",
+      "level": "each_time"
+    },
+    {
+      "id": "home.unlock",
+      "odrl_action": "home:home.unlock",
+      "group": "Home",
+      "action": "Unlock a door or open a garage",
+      "needs_first": null,
+      "who_may_approve": "Nobody through Homaic",
+      "what_it_changes": null,
+      "how_to_undo": null,
+      "level": "never"
+    },
+    {
+      "id": "home.alarm_off",
+      "odrl_action": "home:home.alarm_off",
+      "group": "Home",
+      "action": "Turn off an alarm",
+      "needs_first": null,
+      "who_may_approve": "Nobody through Homaic",
+      "what_it_changes": null,
+      "how_to_undo": null,
+      "level": "never"
+    },
+    {
+      "id": "home.heat_on",
+      "odrl_action": "home:home.heat_on",
+      "group": "Home",
+      "action": "Turn on gas or any heat source",
+      "needs_first": null,
+      "who_may_approve": "Nobody through Homaic",
+      "what_it_changes": null,
+      "how_to_undo": null,
+      "level": "never"
+    },
+    {
+      "id": "people.message",
+      "odrl_action": "home:people.message",
+      "group": "People",
+      "action": "Write to someone in the household",
+      "needs_first": "The person lives here or helps here",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Sends a message",
+      "how_to_undo": "Cannot be unsent",
+      "level": "each_time"
+    },
+    {
+      "id": "people.ask_pro",
+      "odrl_action": "home:people.ask_pro",
+      "group": "People",
+      "action": "Ask a pro for a price or a visit",
+      "needs_first": "The job and what the pro may see",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Sends a request",
+      "how_to_undo": "Can be withdrawn; not unsent",
+      "level": "each_time"
+    },
+    {
+      "id": "people.enter",
+      "odrl_action": "home:people.enter",
+      "group": "People",
+      "action": "Come into the home",
+      "needs_first": "A named person; a date and a time window",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Someone is in the home",
+      "how_to_undo": "Stop ends later visits",
+      "level": "each_time"
+    },
+    {
+      "id": "people.work",
+      "odrl_action": "home:people.work",
+      "group": "People",
+      "action": "Do the work on the job",
+      "needs_first": "The job; photos before a wall is closed",
+      "who_may_approve": "Owner",
+      "what_it_changes": "The home itself",
+      "how_to_undo": "Another job",
+      "level": "each_time"
+    },
+    {
+      "id": "share.send",
+      "odrl_action": "home:share.send",
+      "group": "Share",
+      "action": "Send a page or paper to someone",
+      "needs_first": "Every page seen before it goes",
+      "who_may_approve": "Owner only",
+      "what_it_changes": "Someone else can read it",
+      "how_to_undo": "Stop the link. A saved copy stays out",
+      "level": "each_time"
+    },
+    {
+      "id": "share.pass_on",
+      "odrl_action": "home:share.pass_on",
+      "group": "Share",
+      "action": "Hand this permission to another helper",
+      "needs_first": null,
+      "who_may_approve": "Nobody",
+      "what_it_changes": null,
+      "how_to_undo": null,
+      "level": "never"
+    },
+    {
+      "id": "money.agree",
+      "odrl_action": "home:money.agree",
+      "group": "Money",
+      "action": "Agree to a price or an extra",
+      "needs_first": "The quote; the limit left",
+      "who_may_approve": "Owner",
+      "what_it_changes": "A promise to pay",
+      "how_to_undo": "Only if the other side agrees",
+      "level": "each_time"
+    },
+    {
+      "id": "money.pay",
+      "odrl_action": "home:money.pay",
+      "group": "Money",
+      "action": "Pay",
+      "needs_first": null,
+      "who_may_approve": "The owner in their own bank or payment app",
+      "what_it_changes": null,
+      "how_to_undo": null,
+      "level": "never"
+    },
+    {
+      "id": "robot.enter_room",
+      "odrl_action": "home:robot.enter_room",
+      "group": "Robot",
+      "action": "Go into a room",
+      "needs_first": "The room is not marked Never",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Nothing",
+      "how_to_undo": "Send it out",
+      "level": "in_advance"
+    },
+    {
+      "id": "robot.move_thing",
+      "odrl_action": "home:robot.move_thing",
+      "group": "Robot",
+      "action": "Pick up or move an asset",
+      "needs_first": "The asset is not marked Do not touch",
+      "who_may_approve": "Owner",
+      "what_it_changes": "Where the asset is",
+      "how_to_undo": "Put it back",
+      "level": "each_time"
+    },
+    {
+      "id": "plan.run",
+      "odrl_action": "home:plan.run",
+      "group": "Plan",
+      "action": "Run a routine the owner turned on",
+      "needs_first": "Each step is on this list; Stop reaches the routine",
+      "who_may_approve": "Owner",
+      "what_it_changes": "What its steps change",
+      "how_to_undo": "Each step's own undo",
+      "level": "in_advance"
+    }
+  ]
+}

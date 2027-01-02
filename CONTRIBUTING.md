@@ -33,6 +33,7 @@ Use Node.js 22, the version our automated checks use. No dependencies need to be
 node scripts/validate-archive.mjs examples/671-lincoln
 node --test tests/validate-archive.test.mjs
 node --test tests/spec-table-list.test.mjs
+node --test tests/permission-v0.test.mjs
 ```
 
 The same checks run automatically on every pull request.

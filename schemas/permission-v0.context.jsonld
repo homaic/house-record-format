@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    {
+      "home": "https://homaic.io/schemas/house-record/permission-v0#",
+      "homaic": "https://homaic.io/schemas/house-record/vocab#",
+      "schema": "https://schema.org/",
+      "rec": "https://w3id.org/rec#",
+      "brick": "https://brickschema.org/schema/Brick#",
+      "property": "homaic:property",
+      "room": "homaic:room",
+      "asset": "homaic:asset",
+      "person": "homaic:person",
+      "located_in": {
+        "@id": "brick:hasLocation",
+        "@type": "@id"
+      },
+      "kind": "home:kind",
+      "actsFor": {
+        "@id": "home:actsFor",
+        "@type": "@id"
+      },
+      "starts": {
+        "@id": "home:starts",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "ends": {
+        "@id": "home:ends",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      },
+      "statusAt": {
+        "@id": "home:statusAt",
+        "@type": "@id"
+      },
+      "logAt": {
+        "@id": "home:logAt",
+        "@type": "@id"
+      },
+      "totalBudget": "home:totalBudget"
+    }
+  ]
+}
