@@ -24,11 +24,16 @@ jobs:
         run: node --test tests/validate-archive.test.mjs
       - name: Check SPEC.md's table list against a real export
         run: node --test tests/spec-table-list.test.mjs
+      - name: Run draft v0 home-permission conformance tests
+        run: node --test tests/permission-v0.test.mjs
       - name: Verify JSON Schemas parse cleanly
         run: |
           node -e "
             const fs = require('node:fs');
             JSON.parse(fs.readFileSync('schemas/manifest-v1.schema.json', 'utf8'));
             JSON.parse(fs.readFileSync('schemas/core-tables-v1.schema.json', 'utf8'));
+            JSON.parse(fs.readFileSync('schemas/permission-v0.schema.json', 'utf8'));
+            JSON.parse(fs.readFileSync('schemas/permission-v0.context.jsonld', 'utf8'));
+            JSON.parse(fs.readFileSync('schemas/actions-v0.json', 'utf8'));
             console.log('Schemas valid JSON');
           "

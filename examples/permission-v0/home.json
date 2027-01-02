@@ -1,0 +1,25 @@
+{
+  "@context": "../../schemas/permission-v0.context.jsonld",
+  "@type": ["property", "schema:House"],
+  "uid": "home:12-example-lane",
+  "note": "Made-up home for conformance testing. No real home or person.",
+  "rooms": [
+    { "uid": "room:kitchen", "@type": ["room", "rec:Room"], "name": "Kitchen" },
+    { "uid": "room:living", "@type": ["room", "rec:Room"], "name": "Living room" },
+    { "uid": "room:utility", "@type": ["room", "rec:Room"], "name": "Utility room" },
+    { "uid": "room:basement-stairs", "@type": ["room", "rec:Room"], "name": "Basement stairs" },
+    { "uid": "room:bedroom-2", "@type": ["room", "rec:Room"], "name": "Bedroom 2" },
+    { "uid": "room:garage", "@type": ["room", "rec:Room"], "name": "Garage" }
+  ],
+  "assets": [
+    { "uid": "asset:water-heater", "@type": ["asset", "schema:IndividualProduct"], "name": "Water heater", "located_in": "room:utility" },
+    { "uid": "asset:sump-pump-plug", "@type": ["asset", "schema:IndividualProduct"], "name": "Sump pump plug", "located_in": "room:utility" },
+    { "uid": "asset:lamp-plug", "@type": ["asset", "schema:IndividualProduct"], "name": "Lamp plug", "located_in": "room:living" },
+    { "uid": "asset:kitchen-lights", "@type": ["asset", "schema:IndividualProduct"], "name": "Kitchen lights", "located_in": "room:kitchen" },
+    { "uid": "asset:tv-plug", "@type": ["asset", "schema:IndividualProduct"], "name": "TV plug", "located_in": "room:living" },
+    { "uid": "asset:piano", "@type": ["asset", "schema:IndividualProduct"], "name": "Piano", "located_in": "room:living" },
+    { "uid": "asset:front-door-lock", "@type": ["asset", "schema:IndividualProduct"], "name": "Front door lock", "located_in": "room:living" },
+    { "uid": "asset:bedroom-lamp", "@type": ["asset", "schema:IndividualProduct"], "name": "Bedroom lamp", "located_in": "room:bedroom-2" },
+    { "uid": "asset:main-water-valve", "@type": ["asset", "schema:IndividualProduct"], "name": "Main water valve", "located_in": "room:utility" }
+  ]
+}

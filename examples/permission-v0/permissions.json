@@ -1,0 +1,337 @@
+[
+  {
+    "@context": [
+      "http://www.w3.org/ns/odrl.jsonld",
+      {
+        "home": "https://homaic.io/schemas/house-record/permission-v0#"
+      }
+    ],
+    "@type": "Agreement",
+    "uid": "perm-claude",
+    "profile": "https://homaic.io/schemas/house-record/permission-v0",
+    "conflict": "prohibit",
+    "assigner": {
+      "uid": "person:owner-example",
+      "name": "Owner (made up)"
+    },
+    "assignee": {
+      "uid": "ai:claude",
+      "home:kind": "ai",
+      "home:actsFor": "person:owner-example"
+    },
+    "home:home": "home:12-example-lane",
+    "home:job": "job:water-heater",
+    "home:starts": "2027-01-05T08:00:00-07:00",
+    "home:ends": "2027-01-12T17:00:00-07:00",
+    "home:statusAt": "https://example.org/permissions/perm-claude/status",
+    "home:logAt": "https://example.org/permissions/perm-claude/log",
+    "permission": [
+      {
+        "action": "home:look.record",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ]
+      },
+      {
+        "action": "home:record.add",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:people.ask_pro",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:money.agree",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      }
+    ],
+    "prohibition": [
+      {
+        "action": "*",
+        "target": [
+          "room:bedroom-2"
+        ],
+        "home:why": "Owner's house rule: Never"
+      },
+      {
+        "action": "home:robot.move_thing",
+        "target": [
+          "asset:piano"
+        ],
+        "home:why": "Owner's house rule: Do not touch"
+      },
+      {
+        "action": "home:home.switch",
+        "target": [
+          "asset:sump-pump-plug"
+        ],
+        "home:why": "Owner marked it Keep on"
+      }
+    ],
+    "home:totalBudget": {
+      "max": 500,
+      "perAct": 250,
+      "currency": "USD"
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/odrl.jsonld",
+      {
+        "home": "https://homaic.io/schemas/house-record/permission-v0#"
+      }
+    ],
+    "@type": "Agreement",
+    "uid": "perm-gemini",
+    "profile": "https://homaic.io/schemas/house-record/permission-v0",
+    "conflict": "prohibit",
+    "assigner": {
+      "uid": "person:owner-example",
+      "name": "Owner (made up)"
+    },
+    "assignee": {
+      "uid": "ai:gemini",
+      "home:kind": "ai",
+      "home:actsFor": "person:owner-example"
+    },
+    "home:home": "home:12-example-lane",
+    "home:job": "job:evening-and-power-cuts",
+    "home:starts": "2027-01-05T08:00:00-07:00",
+    "home:ends": "2027-02-05T08:00:00-07:00",
+    "home:statusAt": "https://example.org/permissions/perm-gemini/status",
+    "home:logAt": "https://example.org/permissions/perm-gemini/log",
+    "permission": [
+      {
+        "action": "home:look.record",
+        "target": [
+          "room:kitchen",
+          "room:living",
+          "room:utility"
+        ]
+      },
+      {
+        "action": "home:record.add",
+        "target": [
+          "room:kitchen",
+          "room:living",
+          "room:utility"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:people.message",
+        "target": [
+          "room:kitchen",
+          "room:living",
+          "room:utility"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:home.switch",
+        "target": [
+          "room:kitchen",
+          "room:living",
+          "room:utility"
+        ],
+        "duty": [
+          {
+            "action": "inform",
+            "home:when": "after"
+          }
+        ]
+      },
+      {
+        "action": "home:plan.run",
+        "target": [
+          "room:kitchen",
+          "room:living",
+          "room:utility"
+        ],
+        "duty": [
+          {
+            "action": "inform",
+            "home:when": "after"
+          }
+        ]
+      }
+    ],
+    "prohibition": [
+      {
+        "action": "*",
+        "target": [
+          "room:bedroom-2"
+        ],
+        "home:why": "Owner's house rule: Never"
+      },
+      {
+        "action": "home:robot.move_thing",
+        "target": [
+          "asset:piano"
+        ],
+        "home:why": "Owner's house rule: Do not touch"
+      },
+      {
+        "action": "home:home.switch",
+        "target": [
+          "asset:sump-pump-plug"
+        ],
+        "home:why": "Owner marked it Keep on"
+      }
+    ]
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/odrl.jsonld",
+      {
+        "home": "https://homaic.io/schemas/house-record/permission-v0#"
+      }
+    ],
+    "@type": "Agreement",
+    "uid": "perm-plumber",
+    "profile": "https://homaic.io/schemas/house-record/permission-v0",
+    "conflict": "prohibit",
+    "assigner": {
+      "uid": "person:owner-example",
+      "name": "Owner (made up)"
+    },
+    "assignee": {
+      "uid": "person:pat-example",
+      "home:kind": "pro",
+      "home:actsFor": "company:example-plumbing"
+    },
+    "home:home": "home:12-example-lane",
+    "home:job": "job:water-heater",
+    "home:starts": "2027-01-11T08:00:00-07:00",
+    "home:ends": "2027-01-12T17:00:00-07:00",
+    "home:statusAt": "https://example.org/permissions/perm-plumber/status",
+    "home:logAt": "https://example.org/permissions/perm-plumber/log",
+    "permission": [
+      {
+        "action": "home:look.record",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ]
+      },
+      {
+        "action": "home:record.add",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:money.agree",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:people.enter",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      },
+      {
+        "action": "home:people.work",
+        "target": [
+          "room:utility",
+          "room:basement-stairs"
+        ],
+        "duty": [
+          {
+            "action": "obtainConsent",
+            "home:each": "act"
+          }
+        ]
+      }
+    ],
+    "prohibition": [
+      {
+        "action": "*",
+        "target": [
+          "room:bedroom-2"
+        ],
+        "home:why": "Owner's house rule: Never"
+      },
+      {
+        "action": "home:robot.move_thing",
+        "target": [
+          "asset:piano"
+        ],
+        "home:why": "Owner's house rule: Do not touch"
+      },
+      {
+        "action": "home:home.switch",
+        "target": [
+          "asset:sump-pump-plug"
+        ],
+        "home:why": "Owner marked it Keep on"
+      }
+    ],
+    "home:totalBudget": {
+      "max": 500,
+      "perAct": 250,
+      "currency": "USD"
+    }
+  }
+]
